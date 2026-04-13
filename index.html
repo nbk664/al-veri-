@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Peynir | Gurme Dükkan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon"><i data-lucide="cheese"></i></span>
+                <h1>Artisan Gurme</h1>
+            </div>
+            
+            <button id="cart-toggle" class="cart-toggle">
+                <i data-lucide="shopping-bag"></i>
+                <span class="cart-badge" id="cart-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-container">
+                <h2>Doğadan Sofranıza</h2>
+                <p>Türkiye'nin dört bir yanından, geleneksel yöntemlerle üretilen en seçkin peynirler.</p>
+            </div>
+        </section>
+
+        <section class="products-section">
+            <div class="container">
+                <div class="section-badge">Şarküteri Reyonu</div>
+                <h3 class="section-title">Özel Seçim Peynirlerimiz</h3>
+                <div id="products-grid" class="products-grid">
+                    <!-- Ürünler JS tarafından buraya render edilecek -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Overlay / Modal -->
+    <div id="cart-overlay" class="cart-overlay">
+        <div class="cart-sidebar" id="cart-sidebar">
+            <div class="cart-header">
+                <h3>Sepetiniz</h3>
+                <button id="cart-close" class="close-btn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Sepet öğeleri buraya render edilecek -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Toplam:</span>
+                    <span id="cart-total-price">0 ₺</span>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-outline" id="clear-cart-btn"><i data-lucide="trash-2"></i> Sepeti Boşalt</button>
+                    <button class="btn-primary">Ödemeye Geç <i data-lucide="arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        Ürün sepete eklendi
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
